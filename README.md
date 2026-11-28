@@ -1,4 +1,12 @@
-# mcp-uuid
+<p align="center"><img src="docs/assets/banner.png" alt="mcp-uuid: An MCP server that generates random UUID v4 values for AI clients" width="880"></p>
+
+<p align="center"><strong>An MCP server that generates random UUID v4 values for AI clients</strong></p>
+
+<p align="center"><a href="LICENSE"><img src="https://img.shields.io/github/license/conao3/python-mcp-uuid" alt="License"></a> <a href="https://github.com/conao3/python-mcp-uuid/stargazers"><img src="https://img.shields.io/github/stars/conao3/python-mcp-uuid?style=flat" alt="GitHub stars"></a></p>
+
+<p align="center"><a href="#installation">Installation</a> | <a href="#configuration">Configuration</a> | <a href="#development">Development</a> | <a href="#license">License</a></p>
+
+<h1>mcp-uuid</h1>
 
 A Model Context Protocol (MCP) server that provides UUID generation capabilities. This lightweight server exposes a simple tool for generating random UUIDs (v4) that can be used by MCP-compatible clients like Claude Desktop.
 
