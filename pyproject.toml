@@ -2,7 +2,14 @@
 name = "mcp-uuid"
 version = "0.1.0"
 requires-python = ">=3.13"
-dependencies = ["mcp[cli]>=2.3.0"]
+dependencies = ["mcp[cli]>=2.3.0", "pydantic>=2.12.0"]
 
 [project.scripts]
 mcp-uuid = "mcp_uuid.main:main"
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]

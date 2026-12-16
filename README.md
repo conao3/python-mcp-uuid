@@ -8,7 +8,7 @@
 
 <h1>mcp-uuid</h1>
 
-A Model Context Protocol (MCP) server that provides UUID generation capabilities. This lightweight server exposes a simple tool for generating random UUIDs (v4) that can be used by MCP-compatible clients like Claude Desktop.
+A local Model Context Protocol (MCP) server that generates random version 4 UUIDs. It communicates over standard input and output and does not make network requests to generate IDs.
 
 ## Requirements
 
@@ -17,42 +17,53 @@ A Model Context Protocol (MCP) server that provides UUID generation capabilities
 
 ## Installation
 
-Install the package and create a symlink to make the command globally available:
+From the repository root, install the package and print the absolute path to its launcher:
 
 ```bash
 pdm install
-ln -s $(pdm run which mcp-uuid) ~/.local/bin/
-```
-
-Make sure `~/.local/bin` is in your PATH. Add the following to your shell configuration file (e.g., `.bashrc` or `.zshrc`) if needed:
-
-```bash
-export PATH="$HOME/.local/bin:$PATH"
+pdm run python -c "import os, sysconfig; print(os.path.join(sysconfig.get_path('scripts'), 'mcp-uuid.exe' if os.name == 'nt' else 'mcp-uuid'))"
 ```
 
 ## Configuration
 
 ### Claude Desktop
 
-Add the following to your `claude_desktop_config.json`:
+Add the following to your `claude_desktop_config.json`. Replace the example path with the one printed above. An absolute path works even when your desktop client does not inherit your shell's PATH.
 
 ```json
 {
   "mcpServers": {
     "uuid": {
-      "command": "mcp-uuid"
+      "command": "/absolute/path/to/mcp-uuid"
     }
   }
 }
 ```
 
+On Windows, use the printed `mcp-uuid.exe` path and escape its backslashes in JSON.
+
+## Tools
+
+- `action_uuid` takes no arguments and returns one lowercase, hyphenated UUID v4 string. Existing callers can keep using it unchanged.
+- `action_uuid_batch` takes a JSON integer `count` from 1 to 100 inclusive (for example, `{"count": 3}`) and returns that many UUID v4 strings in generation order. Strings, booleans, and fractional numbers are not accepted as counts. The array is available at `structuredContent.result`.
+
+UUID v4 is useful for random identifiers, not deterministic IDs or secrets.
+
 ## Development
 
-Run the server in development mode:
+Start the server over standard input and output:
 
 ```bash
 pdm run mcp-uuid
 ```
+
+After installing the package, run the unit tests and the offline MCP integration test:
+
+```bash
+pdm run python -m unittest discover -s tests -v
+```
+
+The integration test launches the installed `mcp-uuid` command and connects over standard input and output. It does not contact external services. To check lint and formatting with Ruff installed, run `ruff check src tests` and `ruff format --check src tests`.
 
 ## NixOS Notes
 
