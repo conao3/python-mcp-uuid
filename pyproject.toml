@@ -1,6 +1,6 @@
 [project]
 name = "mcp-uuid"
-version = "0.1.0"
+version = "0.1.1"
 description = "An MCP server that generates random version 4 UUIDs"
 readme = "README.md"
 license = "Apache-2.0"
