@@ -13,16 +13,20 @@ A local Model Context Protocol (MCP) server that generates random version 4 UUID
 ## Requirements
 
 - Python 3.13 or higher
-- [PDM](https://pdm-project.org/) package manager
 
 ## Installation
 
-From the repository root, install the package and print the absolute path to its launcher:
+Run the server directly from PyPI with `uvx mcp-uuid`.
 
-```bash
-pdm install
-pdm run python -c "import os, sysconfig; print(os.path.join(sysconfig.get_path('scripts'), 'mcp-uuid.exe' if os.name == 'nt' else 'mcp-uuid'))"
+For a persistent installation, choose one of these commands:
+
+```sh
+uv tool install mcp-uuid
+# Or use pip in a virtual environment
+pip install mcp-uuid
 ```
+
+Find the launcher with `command -v mcp-uuid` on Unix or `where.exe mcp-uuid` on Windows.
 
 ## Configuration
 
@@ -51,6 +55,8 @@ UUID v4 is useful for random identifiers, not deterministic IDs or secrets.
 
 ## Development
 
+For development from a checkout, install [PDM](https://pdm-project.org/) and run `pdm install`.
+
 Start the server over standard input and output:
 
 ```bash
@@ -76,6 +82,18 @@ pdm config venv.backend venv
 ```
 
 See [NixOS/nixpkgs#225730](https://github.com/NixOS/nixpkgs/issues/225730) for more details.
+
+## Release
+
+Register `conao3/python-mcp-uuid` and `release.yml` as a trusted publisher on PyPI with the `pypi` environment.
+From the repository root, run:
+
+```sh
+gh workflow run release.yml --ref master -f version_bump=patch
+```
+
+Choose `patch`, `minor`, or `major`. The workflow verifies the package, pushes the
+version commit and tag together, publishes to PyPI via OIDC, and creates a GitHub Release.
 
 ## License
 
