@@ -42,7 +42,7 @@ jobs:
           persist-credentials: false
       - uses: astral-sh/setup-uv@v10.4.2
         with:
-          version: "0.13.10"
+          version: "0.14.0"
           python-version: "3.14"
       - name: Choose version
         id: version
@@ -132,7 +132,7 @@ jobs:
           persist-credentials: false
       - uses: astral-sh/setup-uv@v10.4.2
         with:
-          version: "0.13.10"
+          version: "0.14.0"
           python-version: "3.14"
       - run: uv build
       - uses: actions/upload-artifact@v7.0.2
