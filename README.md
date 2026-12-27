@@ -1,100 +1,67 @@
 <p align="center"><img src="docs/assets/banner.png" alt="mcp-uuid: An MCP server that generates random UUID v4 values for AI clients" width="880"></p>
-
 <p align="center"><strong>An MCP server that generates random UUID v4 values for AI clients</strong></p>
-
 <p align="center"><a href="LICENSE"><img src="https://img.shields.io/github/license/conao3/python-mcp-uuid" alt="License"></a> <a href="https://github.com/conao3/python-mcp-uuid/stargazers"><img src="https://img.shields.io/github/stars/conao3/python-mcp-uuid?style=flat" alt="GitHub stars"></a></p>
+<p align="center"><a href="#installation">Installation</a> | <a href="#configuration">Configuration</a> | <a href="#tools">Tools</a> | <a href="#development">Development</a> | <a href="#license">License</a></p>
 
-<p align="center"><a href="#installation">Installation</a> | <a href="#configuration">Configuration</a> | <a href="#development">Development</a> | <a href="#license">License</a></p>
-
-<h1>mcp-uuid</h1>
-
-A local Model Context Protocol (MCP) server that generates random version 4 UUIDs. It communicates over standard input and output and does not make network requests to generate IDs.
-
-## Requirements
-
-- Python 3.13 or higher
+Language models tend to repeat familiar patterns when asked to invent UUIDs in text. `mcp-uuid` runs a local stdio Model Context Protocol server that generates cryptographically random UUID v4 values offline using Python's standard library. It requires Python 3.13 or newer.
 
 ## Installation
 
-Run the server directly from PyPI with `uvx mcp-uuid`.
+Run directly with `uvx`, install as a `uv` tool, or install with `pip`:
 
-For a persistent installation, choose one of these commands:
+```bash
+uvx mcp-uuid
+```
 
-```sh
+```bash
 uv tool install mcp-uuid
-# Or use pip in a virtual environment
+# or
 pip install mcp-uuid
 ```
 
-Find the launcher with `command -v mcp-uuid` on Unix or `where.exe mcp-uuid` on Windows.
-
 ## Configuration
 
-### Claude Desktop
-
-Add the following to your `claude_desktop_config.json`. Replace the example path with the one printed above. An absolute path works even when your desktop client does not inherit your shell's PATH.
+Add the server to your Claude Desktop configuration (`claude_desktop_config.json`):
 
 ```json
 {
   "mcpServers": {
-    "uuid": {
-      "command": "/absolute/path/to/mcp-uuid"
+    "mcp-uuid": {
+      "command": "uvx",
+      "args": ["mcp-uuid"]
     }
   }
 }
 ```
 
-On Windows, use the printed `mcp-uuid.exe` path and escape its backslashes in JSON.
-
 ## Tools
 
-- `action_uuid` takes no arguments and returns one lowercase, hyphenated UUID v4 string. Existing callers can keep using it unchanged.
-- `action_uuid_batch` takes a JSON integer `count` from 1 to 100 inclusive (for example, `{"count": 3}`) and returns that many UUID v4 strings in generation order. Strings, booleans, and fractional numbers are not accepted as counts. The array is available at `structuredContent.result`.
+The server exposes two MCP tools over stdio:
 
-UUID v4 is useful for random identifiers, not deterministic IDs or secrets.
+- `action_uuid()`: returns a single random UUID v4 string.
+- `action_uuid_batch(count)`: returns a list of `count` random UUID v4 strings (`1` to `100`).
+
+Example tool output for `action_uuid_batch(count=3)`:
+
+```json
+[
+  "9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d",
+  "109156be-c4fb-41ea-b1b4-efe1671c5836",
+  "6ec0bd7f-11c0-43da-975e-2a8ad9ebae0b"
+]
+```
 
 ## Development
 
-For development from a checkout, install [PDM](https://pdm-project.org/) and run `pdm install`.
-
-Start the server over standard input and output:
+Clone the repository and run the test suite with `uv`:
 
 ```bash
-pdm run mcp-uuid
+git clone https://github.com/conao3/python-mcp-uuid.git
+cd python-mcp-uuid
+uv sync
+uv run pytest
 ```
-
-After installing the package, run the unit tests and the offline MCP integration test:
-
-```bash
-pdm run python -m unittest discover -s tests -v
-```
-
-The integration test launches the installed `mcp-uuid` command and connects over standard input and output. It does not contact external services. To check lint and formatting with Ruff installed, run `ruff check src tests` and `ruff format --check src tests`.
-
-## NixOS Notes
-
-### Virtual Environment Backend
-
-PDM uses `virtualenv` by default, which may not be available on NixOS-managed Python installations. Configure PDM to use the built-in `venv` module instead:
-
-```bash
-pdm config venv.backend venv
-```
-
-See [NixOS/nixpkgs#225730](https://github.com/NixOS/nixpkgs/issues/225730) for more details.
-
-## Release
-
-Register `conao3/python-mcp-uuid` and `release.yml` as a trusted publisher on PyPI with the `pypi` environment.
-From the repository root, run:
-
-```sh
-gh workflow run release.yml --ref master -f version_bump=patch
-```
-
-Choose `patch`, `minor`, or `major`. The workflow verifies the package, pushes the
-version commit and tag together, publishes to PyPI via OIDC, and creates a GitHub Release.
 
 ## License
 
-See [LICENSE](LICENSE) for details.
+Licensed under the Apache License 2.0. See [LICENSE](LICENSE) for details.
